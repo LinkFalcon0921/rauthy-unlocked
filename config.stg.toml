@@ -2,6 +2,12 @@
 pub_url = "auth-stg-miscompras-192-168-100-70.sslip.io"
 scheme = "http"
 proxy_mode = true
+trusted_proxies = ["10.0.1.0/24", "172.16.0.0/12"]
+
+[webauthn]
+rp_id = "auth-stg-miscompras-192-168-100-70.sslip.io"
+rp_origin = "https://auth-stg-miscompras-192-168-100-70.sslip.io"
+rp_name = "MisCompras Auth STG"
 
 [bootstrap]
 admin_email = "admin@miscompras.local"
@@ -9,11 +15,3 @@ admin_email = "admin@miscompras.local"
 [logging]
 level = "info"
 level_database = "warn"
-
-proxy_mode = true
-trusted_proxies = ["10.0.1.0/24", "172.16.0.0/12"]
-
-[webauthn]
-rp_id = "auth-stg-miscompras-192-168-100-70.sslip.io"
-rp_origin = "https://auth-stg-miscompras-192-168-100-70.sslip.io"
-rp_name = "MisCompras Auth STG"
