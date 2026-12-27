@@ -1,0 +1,19 @@
+services:
+  rauthy:
+    image: ghcr.io/sebadob/rauthy:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    expose:
+      - "8080"
+    volumes:
+      - rauthy_stg_data:/app/data
+    networks:
+      - dokploy-network
+
+volumes:
+  rauthy_stg_data:
+
+networks:
+  dokploy-network:
+    external: true
