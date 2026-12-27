@@ -9,6 +9,9 @@ rp_id = "auth-stg-miscompras-192-168-100-70.sslip.io"
 rp_origin = "https://auth-stg-miscompras-192-168-100-70.sslip.io"
 rp_name = "MisCompras Auth STG"
 
+[consent]
+sources = []
+
 [bootstrap]
 admin_email = "admin@miscompras.local"
 
