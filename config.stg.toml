@@ -18,3 +18,9 @@ admin_email = "admin@miscompras.local"
 [logging]
 level = "info"
 level_database = "warn"
+
+[cluster]
+node_id = 1
+nodes = [
+  "1 localhost:8100 localhost:8200",
+]
