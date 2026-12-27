@@ -1,26 +1,99 @@
-[server]
-pub_url = "auth-stg-miscompras-192-168-100-70.sslip.io"
-scheme = "http"
-proxy_mode = true
-trusted_proxies = ["10.0.1.0/24", "172.16.0.0/12"]
+# secrets_file omitido a propósito: los secretos entran por Environment de Dokploy
 
-[webauthn]
-rp_id = "auth-stg-miscompras-192-168-100-70.sslip.io"
-rp_origin = "https://auth-stg-miscompras-192-168-100-70.sslip.io:443"
-rp_name = "MisCompras Auth STG"
+[dev]
+dev_mode = false
+dpop_http = false
+insecure_cookie = false
 
-[consent]
-sources = []
+[access]
+userinfo_strict = true
+danger_disable_introspect_auth = false
+sec_header_block = true
+session_validate_ip = true
+cookie_mode = 'host'
+cookie_set_path = true
+pqc_signatures_enabled = false
+token_revoke_on_logout = false
+whoami_headers = false
 
 [bootstrap]
-admin_email = "admin@miscompras.local"
-
-[logging]
-level = "info"
-level_database = "warn"
+admin_email = 'admin@miscompras.local'
+# Sin password_plain / password_argon2id ni api_key de dev;
+# usa BOOTSTRAP_ADMIN_PASSWORD_PLAIN en Environment o la contraseña aleatoria en logs
 
 [cluster]
 node_id = 1
 nodes = [
   "1 localhost:8100 localhost:8200",
 ]
+log_statements = false
+log_sync = "immediate_async"
+cache_storage_disk = true
+tls_auto_certificates = false
+insecure_cookie = false
+# secret_raft y secret_api se leen desde HQL_SECRET_RAFT y HQL_SECRET_API en Dokploy
+
+[consent]
+enable = false
+
+[cred_stuff_detection]
+enable = true
+blacklist_duration = '15m'
+blacklist_threshold = 10
+scan_window = '1h'
+
+[database]
+hiqlite = true
+health_check_delay = '30s'
+
+[dynamic_clients]
+enable = false
+
+[email]
+rauthy_admin_email = 'admin@miscompras.local'
+sub_prefix = 'MisCompras Auth STG'
+# smtp_url omitido: si queda en 'localhost' sin servidor SMTP, Rauthy hace panic tras 3 reintentos
+
+[encryption]
+# keys y key_active se leen desde ENC_KEYS y ENC_KEY_ACTIVE en Dokploy
+
+[ephemeral_clients]
+enable = false
+
+[events]
+email = 'admin@miscompras.local'
+matrix_error_no_panic = true
+
+[http_client]
+danger_unencrypted = false
+danger_insecure = false
+
+[logging]
+level = 'info'
+level_database = 'warn'
+level_access = 'modifying'
+
+[mfa]
+admin_force_mfa = false
+
+[server]
+listen_address = '0.0.0.0'
+port_http = 8080
+scheme = 'http'
+pub_url = 'auth-stg-miscompras-192-168-100-70.sslip.io'
+http_workers = 1
+proxy_mode = true
+trusted_proxies = ['10.0.1.0/24', '172.16.0.0/12']
+swagger_ui_enable = false
+instance_label = 'Staging'
+
+[tls]
+generate_self_signed = false
+
+[user_registration]
+enable = false
+
+[webauthn]
+rp_id = 'auth-stg-miscompras-192-168-100-70.sslip.io'
+rp_origin = 'https://auth-stg-miscompras-192-168-100-70.sslip.io:443'
+rp_name = 'MisCompras Auth STG'
