@@ -2,18 +2,24 @@ services:
   rauthy:
     image: ghcr.io/sebadob/rauthy:0.38.5
     restart: unless-stopped
-    environment:
-      - ENC_KEYS=${ENC_KEYS}
-      - ENC_KEY_ACTIVE=${ENC_KEY_ACTIVE}
-      - HQL_SECRET_RAFT=${HQL_SECRET_RAFT}
-      - HQL_SECRET_API=${HQL_SECRET_API}
+    env_file:
+      - .env
+    configs:
+      - source: rauthy_proxy
+        target: /app/config.toml
     volumes:
       - rauthy_stg_data:/app/data
-      - ./config.stg.toml:/app/config.toml:ro
     expose:
       - "8080"
     networks:
       - dokploy-network
+
+configs:
+  rauthy_proxy:
+    content: |
+      [server]
+      proxy_mode = true
+      trusted_proxies = ["10.0.0.0/8", "172.16.0.0/12"]
 
 volumes:
   rauthy_stg_data:
