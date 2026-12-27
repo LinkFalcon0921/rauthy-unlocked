@@ -4,22 +4,13 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    configs:
-      - source: rauthy_proxy
-        target: /app/config.toml
     volumes:
       - rauthy_stg_data:/app/data
+      - ./config.toml:/app/config.toml:ro
     expose:
       - "8080"
     networks:
       - dokploy-network
-
-configs:
-  rauthy_proxy:
-    content: |
-      [server]
-      proxy_mode = true
-      trusted_proxies = ["10.0.1.0/24", "172.16.0.0/12"]
 
 volumes:
   rauthy_stg_data:
