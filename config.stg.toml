@@ -1,0 +1,11 @@
+[server]
+pub_url = "auth-stg-miscompras-192-168-100-70.sslip.io"
+scheme = "http"
+proxy_mode = true
+
+[bootstrap]
+admin_email = "admin@miscompras.local"
+
+[logging]
+level = "info"
+level_database = "warn"
