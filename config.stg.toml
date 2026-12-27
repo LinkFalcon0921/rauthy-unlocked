@@ -9,3 +9,8 @@ admin_email = "admin@miscompras.local"
 [logging]
 level = "info"
 level_database = "warn"
+
+[webauthn]
+rp_id = "auth-stg-miscompras-192-168-100-70.sslip.io"
+rp_origin = "https://auth-stg-miscompras-192-168-100-70.sslip.io:443"
+rp_name = "MisCompras Auth STG"
