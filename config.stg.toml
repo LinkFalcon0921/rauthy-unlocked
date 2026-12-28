@@ -91,7 +91,7 @@ instance_label = 'Staging'
 generate_self_signed = false
 
 [user_registration]
-enable = false
+enable = true
 
 [webauthn]
 rp_id = 'auth-stg-miscompras-192-168-100-70.sslip.io'
