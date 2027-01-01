@@ -1,6 +1,6 @@
 services:
   rauthy:
-    container_name: rauthy_ui
+    container_name: rauthy-sync-ui
     image: ghcr.io/sebadob/rauthy:0.38.5
     restart: unless-stopped
     env_file:
